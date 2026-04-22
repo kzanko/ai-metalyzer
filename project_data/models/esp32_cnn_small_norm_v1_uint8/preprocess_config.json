@@ -1,0 +1,9 @@
+{
+  "preprocess_name": "norm_v1",
+  "num_samples": 800,
+  "baseline_samples": 30,
+  "norm_start": 20,
+  "norm_end": 200,
+  "input_mode": "single_channel",
+  "input_channels": 1
+}

@@ -1,0 +1,7 @@
+pyserial
+numpy
+pandas
+matplotlib
+scikit-learn
+tensorflow
+reportlab

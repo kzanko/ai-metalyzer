@@ -1,0 +1,275 @@
+﻿{
+  "run_name": "esp32_cnn_small_raw_v1_float32",
+  "created_at": "2026-04-13T18:34:57",
+  "model_type": "cnn_small",
+  "preprocess_name": "raw_v1",
+  "num_classes": 5,
+  "num_samples": 800,
+  "total_samples": 7000,
+  "input_shape": [
+    800,
+    1
+  ],
+  "labels": [
+    "Air",
+    "Al",
+    "Cu",
+    "Fe",
+    "cumix"
+  ],
+  "data_dir": "project_data\\merged",
+  "data_files": [
+    "Air_1000_samples.csv",
+    "Al_2000_samples.csv",
+    "Cu_1000_samples.csv",
+    "cumix_2000_samples.csv",
+    "Fe_1000_samples.csv"
+  ],
+  "source_run_name": "cnn_small_raw_v1",
+  "source_model_dir": "project_data\\models\\cnn_small_raw_v1",
+  "grouping": {
+    "group_strategy": "metadata_session_group",
+    "group_columns": [
+      "resolved_label",
+      "take_id",
+      "sample_id",
+      "object_desc",
+      "angle",
+      "distance",
+      "note"
+    ],
+    "session_gap_seconds": 60,
+    "total_groups": 350
+  },
+  "split": {
+    "split_strategy": "stratified_group_kfold",
+    "outer_splits": 7,
+    "inner_splits": 6,
+    "min_groups_per_class": 50,
+    "group_counts_per_class": {
+      "Air": 50,
+      "Al": 100,
+      "Cu": 50,
+      "Fe": 50,
+      "cumix": 100
+    },
+    "train_samples": 5000,
+    "val_samples": 1000,
+    "test_samples": 1000,
+    "train_groups": 250,
+    "val_groups": 50,
+    "test_groups": 50
+  },
+  "float32_tflite_model": {
+    "test_accuracy": 0.794,
+    "classification_report": {
+      "Air": {
+        "precision": 0.7960199004975125,
+        "recall": 1.0,
+        "f1-score": 0.8864265927977839,
+        "support": 160.0
+      },
+      "Al": {
+        "precision": 0.9801980198019802,
+        "recall": 0.3535714285714286,
+        "f1-score": 0.5196850393700787,
+        "support": 280.0
+      },
+      "Cu": {
+        "precision": 0.6610169491525424,
+        "recall": 0.8357142857142857,
+        "f1-score": 0.7381703470031545,
+        "support": 140.0
+      },
+      "Fe": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 140.0
+      },
+      "cumix": {
+        "precision": 0.7296587926509186,
+        "recall": 0.9928571428571429,
+        "f1-score": 0.8411497730711044,
+        "support": 280.0
+      },
+      "accuracy": 0.794,
+      "macro avg": {
+        "precision": 0.8333787324205908,
+        "recall": 0.8364285714285714,
+        "f1-score": 0.7970863504484242,
+        "support": 1000.0
+      },
+      "weighted avg": {
+        "precision": 0.8386654644477697,
+        "recall": 0.794,
+        "f1-score": 0.7662058509116184,
+        "support": 1000.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        160,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        41,
+        99,
+        59,
+        0,
+        81
+      ],
+      [
+        0,
+        1,
+        117,
+        0,
+        22
+      ],
+      [
+        0,
+        0,
+        0,
+        140,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        0,
+        278
+      ]
+    ],
+    "confusion_matrix_normalized": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.14642857142857144,
+        0.3535714285714286,
+        0.21071428571428572,
+        0.0,
+        0.2892857142857143
+      ],
+      [
+        0.0,
+        0.007142857142857143,
+        0.8357142857142857,
+        0.0,
+        0.15714285714285714
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0035714285714285713,
+        0.0035714285714285713,
+        0.0,
+        0.9928571428571429
+      ]
+    ],
+    "top_confusions": [
+      {
+        "true": "Al",
+        "pred": "cumix",
+        "count": 81
+      },
+      {
+        "true": "Al",
+        "pred": "Cu",
+        "count": 59
+      },
+      {
+        "true": "Al",
+        "pred": "Air",
+        "count": 41
+      },
+      {
+        "true": "Cu",
+        "pred": "cumix",
+        "count": 22
+      },
+      {
+        "true": "Cu",
+        "pred": "Al",
+        "count": 1
+      },
+      {
+        "true": "cumix",
+        "pred": "Al",
+        "count": 1
+      },
+      {
+        "true": "cumix",
+        "pred": "Cu",
+        "count": 1
+      }
+    ]
+  },
+  "export": {
+    "input_shape": [
+      1,
+      800,
+      1
+    ],
+    "input_dtype": "float32",
+    "input_scale": 0.0,
+    "input_zero_point": 0,
+    "output_shape": [
+      1,
+      5
+    ],
+    "output_dtype": "float32",
+    "output_scale": 0.0,
+    "output_zero_point": 0,
+    "runtime_io_mode": "float32->float32",
+    "export_mode": "float32_tflite",
+    "source_run_name": "cnn_small_raw_v1",
+    "output_run_name": "esp32_cnn_small_raw_v1_float32",
+    "source_model_dir": "project_data\\models\\cnn_small_raw_v1",
+    "output_model_dir": "project_data\\models\\esp32_cnn_small_raw_v1_float32",
+    "tflite_model_size_bytes": 60868,
+    "firmware_model_header_path": "project_data\\models\\esp32_cnn_small_raw_v1_float32\\firmware\\metal_model_float32.h",
+    "firmware_config_header_path": "project_data\\models\\esp32_cnn_small_raw_v1_float32\\firmware\\metal_model_float32_config.h",
+    "selector_header_path": "include\\generated\\metal_model_selection.h"
+  },
+  "preprocess_config": {
+    "preprocess_name": "raw_v1",
+    "num_samples": 800,
+    "baseline_samples": 30,
+    "norm_start": 20,
+    "norm_end": 200,
+    "input_mode": "single_channel",
+    "input_channels": 1
+  },
+  "source_model_summary": {
+    "accuracy": 0.7940000295639038,
+    "macro_f1": 0.7970863504484242,
+    "macro_precision": 0.8333787324205908,
+    "macro_recall": 0.8364285714285714,
+    "best_val_accuracy": 0.8299999833106995
+  },
+  "artifacts": {
+    "keras_model_path": "project_data\\models\\esp32_cnn_small_raw_v1_float32\\metal_model.keras",
+    "tflite_model_path": "project_data\\models\\esp32_cnn_small_raw_v1_float32\\metal_model_float32.tflite",
+    "label_map_path": "project_data\\models\\esp32_cnn_small_raw_v1_float32\\metal_label_map.json",
+    "preprocess_config_path": "project_data\\models\\esp32_cnn_small_raw_v1_float32\\preprocess_config.json",
+    "firmware_model_header_path": "project_data\\models\\esp32_cnn_small_raw_v1_float32\\firmware\\metal_model_float32.h",
+    "firmware_config_header_path": "project_data\\models\\esp32_cnn_small_raw_v1_float32\\firmware\\metal_model_float32_config.h",
+    "model_report_path": "project_data\\models\\esp32_cnn_small_raw_v1_float32\\model_report.pdf",
+    "shared_report_path": "project_data\\reports\\esp32_cnn_small_raw_v1_float32_report.pdf"
+  }
+}

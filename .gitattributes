@@ -1,0 +1,11 @@
+* text=auto
+
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.pdf binary
+*.keras binary
+*.tflite binary
+*.bin binary
+*.elf binary
+*.map binary

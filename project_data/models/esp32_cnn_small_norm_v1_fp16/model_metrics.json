@@ -1,0 +1,72 @@
+﻿{
+  "run_name": "esp32_cnn_small_norm_v1_fp16",
+  "created_at": "2026-04-12T22:23:14",
+  "model_type": "cnn_small",
+  "preprocess_name": "norm_v1",
+  "num_classes": 5,
+  "num_samples": 800,
+  "input_shape": [
+    800,
+    1
+  ],
+  "labels": [
+    "Air",
+    "Al",
+    "Cu",
+    "Cu_mix",
+    "Fe"
+  ],
+  "source_run_name": "cnn_small_norm_v1",
+  "source_model_dir": "project_data\\models\\cnn_small_norm_v1",
+  "export": {
+    "input_shape": [
+      1,
+      800,
+      1
+    ],
+    "input_dtype": "float32",
+    "input_scale": 0.0,
+    "input_zero_point": 0,
+    "output_shape": [
+      1,
+      5
+    ],
+    "output_dtype": "float32",
+    "output_scale": 0.0,
+    "output_zero_point": 0,
+    "runtime_io_mode": "float32->float32",
+    "export_mode": "float16_tflite",
+    "source_run_name": "cnn_small_norm_v1",
+    "output_run_name": "esp32_cnn_small_norm_v1_fp16",
+    "source_model_dir": "project_data\\models\\cnn_small_norm_v1",
+    "output_model_dir": "project_data\\models\\esp32_cnn_small_norm_v1_fp16",
+    "tflite_model_size_bytes": 35852,
+    "firmware_model_header_path": "project_data\\models\\esp32_cnn_small_norm_v1_fp16\\firmware\\metal_model_uint8.h",
+    "firmware_config_header_path": "project_data\\models\\esp32_cnn_small_norm_v1_fp16\\firmware\\metal_model_uint8_config.h",
+    "selector_header_path": "include\\generated\\metal_model_selection.h"
+  },
+  "preprocess_config": {
+    "preprocess_name": "norm_v1",
+    "num_samples": 800,
+    "baseline_samples": 30,
+    "norm_start": 20,
+    "norm_end": 200,
+    "input_mode": "single_channel",
+    "input_channels": 1
+  },
+  "source_model_summary": {
+    "accuracy": 0.7180555462837219,
+    "macro_f1": 0.6925704767518926,
+    "macro_precision": 0.6901410165047499,
+    "macro_recall": 0.71,
+    "best_val_accuracy": 0.7749999761581421
+  },
+  "artifacts": {
+    "keras_model_path": "project_data\\models\\esp32_cnn_small_norm_v1_fp16\\metal_model.keras",
+    "tflite_model_path": "project_data\\models\\esp32_cnn_small_norm_v1_fp16\\metal_model_uint8.tflite",
+    "label_map_path": "project_data\\models\\esp32_cnn_small_norm_v1_fp16\\metal_label_map.json",
+    "preprocess_config_path": "project_data\\models\\esp32_cnn_small_norm_v1_fp16\\preprocess_config.json",
+    "firmware_model_header_path": "project_data\\models\\esp32_cnn_small_norm_v1_fp16\\firmware\\metal_model_uint8.h",
+    "firmware_config_header_path": "project_data\\models\\esp32_cnn_small_norm_v1_fp16\\firmware\\metal_model_uint8_config.h"
+  }
+}

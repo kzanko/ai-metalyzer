@@ -1,0 +1,30 @@
+﻿{
+  "input_shape": [
+    1,
+    800,
+    1
+  ],
+  "input_dtype": "uint8",
+  "input_scale": 0.05213563144207001,
+  "input_zero_point": 88,
+  "output_shape": [
+    1,
+    5
+  ],
+  "output_dtype": "uint8",
+  "output_scale": 0.00390625,
+  "output_zero_point": 0,
+  "runtime_io_mode": "uint8->uint8",
+  "export_mode": "uint8_tflite",
+  "source_run_name": "cnn_small_rms_v1",
+  "output_run_name": "esp32_cnn_small_rms_v1_uint8",
+  "source_model_dir": "project_data\\models\\cnn_small_rms_v1",
+  "output_model_dir": "project_data\\models\\esp32_cnn_small_rms_v1_uint8",
+  "tflite_model_size_bytes": 26824,
+  "keras_test_accuracy": 0.735,
+  "uint8_tflite_test_accuracy": 0.72,
+  "accuracy_delta": -0.015000000000000013,
+  "firmware_model_header_path": "project_data\\models\\esp32_cnn_small_rms_v1_uint8\\firmware\\metal_model_uint8.h",
+  "firmware_config_header_path": "project_data\\models\\esp32_cnn_small_rms_v1_uint8\\firmware\\metal_model_uint8_config.h",
+  "selector_header_path": "include\\generated\\metal_model_selection.h"
+}
